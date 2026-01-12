@@ -1,0 +1,136 @@
+version: '3.8'
+
+services:
+  # MongoDB
+  mongodb:
+    image: mongo:7.0
+    container_name: smart-agriculture-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: smartagri2026
+      MONGO_INITDB_DATABASE: smart_agriculture
+    volumes:
+      - mongodb_data:/data/db
+      - ./data/mongodb:/backup
+    networks:
+      - smart-agriculture-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  # Hadoop NameNode
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: smart-agriculture-namenode
+    restart: always
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    environment:
+      - CLUSTER_NAME=smart-agriculture
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
+    env_file:
+      - ./docker/hadoop.env
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+    networks:
+      - smart-agriculture-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9870"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Hadoop DataNode
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: smart-agriculture-datanode
+    restart: always
+    ports:
+      - "9864:9864"
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+    env_file:
+      - ./docker/hadoop.env
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+    networks:
+      - smart-agriculture-network
+    depends_on:
+      - namenode
+
+  # Spark Master
+  spark-master:
+    image: apache/spark:3.5.0
+    container_name: smart-agriculture-spark-master
+    restart: always
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+      - "4040:4040"
+    environment:
+      - SPARK_MODE=master
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+    volumes:
+      - ./src:/opt/spark-apps
+      - ./data:/opt/spark-data
+    networks:
+      - smart-agriculture-network
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+
+  # Spark Worker
+  spark-worker:
+    image: apache/spark:3.5.0
+    container_name: smart-agriculture-spark-worker
+    restart: always
+    environment:
+      - SPARK_MASTER_URL=spark://spark-master:7077
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+    volumes:
+      - ./src:/opt/spark-apps
+      - ./data:/opt/spark-data
+    networks:
+      - smart-agriculture-network
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+
+  # Jupyter Notebook (for development and analysis)
+  jupyter:
+    image: jupyter/pyspark-notebook:latest
+    container_name: smart-agriculture-jupyter
+    restart: always
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./src:/home/jovyan/src
+      - ./data:/home/jovyan/data
+      - ./config:/home/jovyan/config
+    networks:
+      - smart-agriculture-network
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+
+networks:
+  smart-agriculture-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
+  namenode_data:
+    driver: local
+  datanode_data:
+    driver: local

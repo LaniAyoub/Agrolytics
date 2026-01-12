@@ -1,0 +1,69 @@
+# Core Big Data Libraries
+pyspark>=3.5.0
+findspark>=2.0.1
+
+# MongoDB
+pymongo>=4.6.0
+motor>=3.3.0
+
+# Data Processing - Flexible versions for compatibility
+pandas>=2.1.0
+numpy>=1.24.0
+
+# HDFS Integration (Optional - may need additional setup)
+# hdfs==2.7.3
+# pyarrow>=14.0.0
+
+# Weather API
+requests>=2.31.0
+python-dotenv>=1.0.0
+certifi>=2023.0.0
+
+# Data Validation
+pydantic>=2.5.0
+jsonschema>=4.20.0
+
+# Image Processing (Optional - for Computer Vision extension)
+# Uncomment if needed, but may require C++ compiler on Windows
+# opencv-python>=4.9.0
+# Pillow>=10.1.0
+# scikit-image>=0.22.0
+
+# Machine Learning (Optional)
+scikit-learn==1.3.2
+tensorflow==2.15.0  # Optional for disease detection
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Code Quality
+black==23.12.1
+flake8==7.0.0
+pylint==3.0.3
+
+# Logging
+loguru==0.7.2
+
+# Configuration
+pyyaml==6.0.1
+
+# Jupyter Notebooks
+jupyter==1.0.0
+ipykernel==6.27.1
+notebook==7.0.6
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+
+# Utilities
+tqdm==4.66.1
+python-dateutil==2.8.2
+faker==22.0.0  # For generating fake sensor data

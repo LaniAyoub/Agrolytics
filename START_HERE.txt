@@ -1,0 +1,158 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                   🌾 AGROPULSE - START HERE 🌾                               ║
+║                   Smart Agriculture Monitoring System                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+👋 WELCOME! Getting started is super easy!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 STEP 1: READ THIS FIRST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+New to the project? Read this:
+→ GETTING_STARTED.md  (5-minute quick start guide)
+
+Want all the details? Read this:
+→ README.md  (Complete documentation)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 STEP 2: AUTOMATED SETUP (RECOMMENDED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open PowerShell in this directory and run:
+
+    .\QUICK_SETUP.ps1
+
+This will install EVERYTHING automatically:
+✅ Check Python & Node.js
+✅ Create virtual environment
+✅ Install all dependencies
+✅ Set up configuration
+✅ Initialize database
+✅ Start the application
+
+Time needed: 5-10 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️ STEP 3: CONFIGURE MONGODB (REQUIRED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You need a FREE MongoDB Atlas account:
+
+1. Go to: https://www.mongodb.com/cloud/atlas
+2. Sign up (free)
+3. Create a free M0 cluster
+4. Click "Connect" → "Connect your application"
+5. Copy the connection string
+6. Paste it in the .env file (both root and dashboard/ folder)
+
+The QUICK_SETUP.ps1 script will guide you through this!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 STEP 4: START THE DASHBOARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    cd dashboard
+    .\START_DASHBOARD.ps1
+
+Then open your browser:
+→ Frontend: http://localhost:5173
+→ Backend:  http://localhost:3000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 STEP 5: LOGIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use these demo accounts:
+
+Farmer Account (Tunis):
+  Email:    farmer@tunis.tn
+  Password: password123
+
+Farmer Account (Sfax):
+  Email:    farmer@sfax.tn
+  Password: password123
+
+Admin Account:
+  Email:    admin@agropulse.tn
+  Password: admin123
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 WHAT YOU NEED INSTALLED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Required:
+✅ Python 3.8 or higher  → https://www.python.org/downloads/
+✅ Node.js 18 or higher  → https://nodejs.org/
+✅ MongoDB Atlas account → https://www.mongodb.com/cloud/atlas (FREE)
+
+The QUICK_SETUP.ps1 script will check these for you!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐛 HAVING PROBLEMS?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Check GETTING_STARTED.md → Common Issues section
+2. Check README.md → Troubleshooting section
+3. Make sure Python and Node.js are in your PATH
+4. Make sure MongoDB URI is correct in .env files
+5. Try manual installation (see GETTING_STARTED.md)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 DOCUMENTATION FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+START_HERE.txt         → This file (you're reading it!)
+GETTING_STARTED.md     → Quick start guide (5 minutes)
+README.md              → Complete documentation
+QUICK_SETUP.ps1        → Automated installation script
+.env.example           → Environment variable template
+CONTRIBUTING.md        → How to contribute
+LICENSE                → MIT License
+PROJECT_CLEANUP_SUMMARY.md → What we've done to clean up the project
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 QUICK COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Install everything:        .\QUICK_SETUP.ps1
+Start dashboard:           cd dashboard; .\START_DASHBOARD.ps1
+Run data pipeline:         .\RUN_PIPELINE.ps1
+Seed database:             node dashboard\seed-users.js
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌡️  Real-time crop health monitoring
+📊  Disease detection and analytics
+🗺️  Interactive field maps
+🔔  Smart alerts and notifications
+📈  Historical data analysis
+👨‍🌾  Farmer and Admin dashboards
+🔐  Secure authentication
+☁️  Cloud-based MongoDB storage
+⚡  Apache Spark processing
+📡  NASA POWER API integration
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎓 LEARNING PATH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Day 1: Set up and explore the dashboard
+Day 2: Run the data pipeline and understand the flow
+Day 3: Customize for your needs
+Day 4: Add your own features
+Day 5: Deploy to production
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready to revolutionize agriculture with data? 
+
+→ Run:  .\QUICK_SETUP.ps1
+
+Let's go! 🚀🌾
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
